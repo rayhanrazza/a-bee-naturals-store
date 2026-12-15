@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A &amp; Bee Naturals — Stamp Card &amp; Review</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#FDF8EE;color:#1B4332;margin:0;padding:20px;text-align:center}
+.card{max-width:480px;margin:0 auto;background:#fff;border:2px solid #C9A227;border-radius:20px;padding:24px}
+h1{font-size:26px;margin:8px 0} .sub{color:#8A5A12;font-weight:700}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}
+.stamp{aspect-ratio:1;border:2px dashed #C9A227;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#ccc;background:#FDF8EE}
+.stamp.on{background:#1B4332;color:#F5C542;border-style:solid}
+.btn{display:block;margin:12px 0;padding:16px;border-radius:14px;background:#1B4332;color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+.btn.gold{background:#C9A227;color:#1B4332}.btn.wa{background:#25D366;color:#fff}
+.small{font-size:13px;color:#555;line-height:1.6}
+</style></head><body><div class="card">
+<img src="images/logo.webp" alt="A & Bee Naturals" style="max-width:220px">
+<h1>Stamp Card</h1><div class="sub">Har order par 1 stamp — 5 stamps par khaas tohfa!</div>
+<div class="stamps" id="stamps"></div>
+<button class="btn gold" style="width:100%;border:0;cursor:pointer" onclick="addStamp()">Order mil gaya — Stamp lagao</button>
+<p class="small" id="msg"></p>
+<a class="btn wa" href="https://wa.me/923216051056?text=Assalam-o-Alaikum!%20Mera%20stamp%20card%20mukammal%20ho%20gaya%20hai.">5 Stamps mukammal — WhatsApp par bhejo</a>
+<a class="btn" href="https://www.facebook.com/ABNaturals">⭐ Facebook par Review dein</a>
+<a class="btn" href="https://abeenatural.store">🛒 Shop par wapas jayein</a>
+<a class="btn wa" href="https://wa.me/923216051056">📲 WhatsApp: 0321 6051056</a>
+<p class="small">Stamp is phone mein save rehta hai. Tohfa confirm karne ke liye WhatsApp par screenshot bhejein.<br>A &amp; Bee Naturals — abeenatural.store</p>
+</div>
+<script>
+let n=parseInt(localStorage.getItem('abee_stamps')||'0');
+function draw(){const s=document.getElementById('stamps');s.innerHTML='';
+for(let i=0;i<5;i++){const d=document.createElement('div');d.className='stamp'+(i<n?' on':'');d.textContent=i<n?'🐝':(i+1);s.appendChild(d);}
+document.getElementById('msg').textContent=n>=5?'Mubarak! 5 stamps mukammal — WhatsApp par screenshot bhejein.':n+' / 5 stamps';}
+function addStamp(){if(n<5){n++;localStorage.setItem('abee_stamps',n);}draw();}
+draw();
+</script></body></html>
