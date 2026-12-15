@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A & Bee Naturals | 100% Natural Herbal Supplements</title>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon-512.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="description" content="Shop 100% Natural Herbal Capsules: Ashwagandha, Moringa, Sufaid Musli, and Shatavari. Cash on Delivery across Pakistan. WhatsApp: 0321 6051056" />
   <meta property="og:title" content="A & Bee Naturals | 100% Natural Herbal Supplements" />
   <meta property="og:description" content="Ashwagandha, Moringa, Sufaid Musli & Shatavari — 100 vegetarian capsules per bottle. Cash on Delivery across Pakistan." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://abeenatural.store/images/ashwagandha.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231B3B22'/%3E%3Ctext x='50' y='66' font-size='44' text-anchor='middle' fill='%23DFB15B' font-family='Georgia'%3EA%26B%3C/text%3E%3C/svg%3E" />
+  
   
   <!-- Tailwind CSS -->
   <link rel="stylesheet" href="styles.css">
@@ -1109,6 +1110,8 @@
             </div>
           </div>
         </div>
+
+        ${product.id!=='combo-bundle' ? `<div class="text-center"><h4 class="font-bold text-forest uppercase tracking-wider text-xs mb-2">Back Label</h4><img src="images/back-${product.id}.webp" alt="${product.name} back label" class="mx-auto rounded-2xl border border-forest/15" style="max-height:560px"></div>` : ''}
 
         <!-- Back Label Information Grid -->
         <div class="bg-white rounded-2xl p-5 border border-forest/15 space-y-4 text-xs sm:text-sm">
