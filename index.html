@@ -1328,5 +1328,28 @@
       }, 2800);
     }
   </script>
+
+  <a href="account.html" style="position:fixed;bottom:84px;right:20px;z-index:40;background:#1B4332;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">👤 Mera Account</a>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+  try{
+    firebase.initializeApp({apiKey:"AIzaSyA8R4h12WhW7qeHmCl2Dqm4R94b9XxD56k",authDomain:"a-bee-naturals.firebaseapp.com",projectId:"a-bee-naturals",storageBucket:"a-bee-naturals.firebasestorage.app",messagingSenderId:"874121888380",appId:"1:874121888380:web:951a22c7596b6c4662fff9"});
+    var prof=JSON.parse(localStorage.getItem('abee_profile')||'null');
+    if(prof){var set=function(id,v){var e=document.getElementById(id);if(e&&v&&!e.value)e.value=v;};
+      set('custName',prof.name);set('custPhone',prof.phone);set('custCity',prof.city);set('custAddress',prof.address);}
+    document.addEventListener('submit',function(){
+      var u=firebase.auth().currentUser; if(!u) return;
+      try{var cart=JSON.parse(localStorage.getItem('abee_cart')||'[]'); if(!cart.length) return;
+      var total=cart.reduce(function(a,i){return a+i.price*i.qty;},0);
+      firebase.firestore().collection('orders').add({uid:u.uid,orderId:'AB-'+Date.now().toString().slice(-6),
+        items:cart.map(function(i){return i.name+' x '+i.qty;}).join(', '),total:total,
+        name:(document.getElementById('custName')||{}).value||'',phone:(document.getElementById('custPhone')||{}).value||'',
+        city:(document.getElementById('custCity')||{}).value||'',address:(document.getElementById('custAddress')||{}).value||'',
+        status:'WhatsApp par bheja gaya',createdAt:Date.now()});}catch(e){}
+    },true);
+  }catch(e){}
+  </script>
 </body>
 </html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A &amp; Bee Naturals — Mera Account</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#FDF8EE;color:#1B4332;margin:0;padding:20px}
+.card{max-width:480px;margin:0 auto;background:#fff;border:2px solid #C9A227;border-radius:20px;padding:24px}
+h1{font-size:24px;text-align:center} label{font-weight:700;font-size:14px;display:block;margin-top:14px}
+input,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #ccc;border-radius:10px;margin-top:6px;font-size:16px}
+.btn{display:block;width:100%;margin:14px 0;padding:15px;border:0;border-radius:14px;background:#1B4332;color:#fff;font-weight:700;font-size:16px;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+.btn.gold{background:#C9A227;color:#1B4332}.btn.wa{background:#25D366}
+.tabs{display:flex;gap:8px}.tabs button{flex:1;padding:12px;border-radius:12px;border:2px solid #1B4332;background:#fff;font-weight:700;cursor:pointer}
+.tabs button.on{background:#1B4332;color:#fff}
+.msg{color:#b00;font-size:14px;min-height:20px}.ok{color:#1B4332}
+.order{border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 0;font-size:14px}
+.small{font-size:13px;color:#555;text-align:center}
+</style></head><body><div class="card">
+<div style="text-align:center"><img src="images/logo.webp" style="max-width:200px" alt="A & Bee Naturals"></div>
+<h1>Mera Account</h1>
+<div id="authBox">
+<div class="tabs"><button id="tabIn" class="on" onclick="mode('in')">Sign In</button><button id="tabUp" onclick="mode('up')">Register</button></div>
+<label>Naam (sirf register ke liye)</label><input id="name" placeholder="Aap ka naam">
+<label>Email</label><input id="email" type="email" placeholder="email@example.com">
+<label>Password</label><input id="pass" type="password" placeholder="Kam az kam 6 haroof">
+<p class="msg" id="msg"></p>
+<button class="btn" id="goBtn" onclick="go()">Sign In karein</button>
+<p class="small"><a href="#" onclick="resetPass();return false">Password bhool gaye?</a></p>
+</div>
+<div id="userBox" style="display:none">
+<p class="ok" id="hello"></p>
+<label>Mobile number</label><input id="phone" placeholder="03xx xxxxxxx">
+<label>Sheher</label><input id="city" placeholder="Sheher">
+<label>Mukammal address</label><textarea id="address" rows="3" placeholder="Ghar, gali, mohalla..."></textarea>
+<button class="btn gold" onclick="saveProfile()">Address save karein</button>
+<p class="msg ok" id="msg2"></p>
+<h3>Mere Orders</h3><div id="orders"><p class="small">Orders load ho rahe hain...</p></div>
+<a class="btn" href="https://abeenatural.store">🛒 Shop par jayein</a>
+<a class="btn gold" href="loyalty.html">🐝 Stamp Card</a>
+<button class="btn" style="background:#888" onclick="firebase.auth().signOut()">Sign Out</button>
+</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyA8R4h12WhW7qeHmCl2Dqm4R94b9XxD56k",authDomain:"a-bee-naturals.firebaseapp.com",projectId:"a-bee-naturals",storageBucket:"a-bee-naturals.firebasestorage.app",messagingSenderId:"874121888380",appId:"1:874121888380:web:951a22c7596b6c4662fff9"});
+const db=firebase.firestore();let m='in',uid=null;
+function mode(x){m=x;tabIn.className=x=='in'?'on':'';tabUp.className=x=='up'?'on':'';goBtn.textContent=x=='in'?'Sign In karein':'Register karein';}
+function err(e){msg.textContent=e.message.replace('Firebase: ','');}
+async function go(){msg.textContent='';const em=email.value.trim(),pw=pass.value;
+try{if(m=='up'){const c=await firebase.auth().createUserWithEmailAndPassword(em,pw);
+await db.collection('users').doc(c.user.uid).set({name:name.value.trim(),email:em,createdAt:Date.now()});}
+else await firebase.auth().signInWithEmailAndPassword(em,pw);}catch(e){err(e);}}
+async function resetPass(){if(!email.value.trim()){msg.textContent='Pehle email likhein.';return;}
+try{await firebase.auth().sendPasswordResetEmail(email.value.trim());msg.className='msg ok';msg.textContent='Password reset email bhej di hai.';}catch(e){err(e);}}
+async function saveProfile(){await db.collection('users').doc(uid).set({phone:phone.value.trim(),city:city.value.trim(),address:address.value.trim()},{merge:true});
+localStorage.setItem('abee_profile',JSON.stringify({phone:phone.value.trim(),city:city.value.trim(),address:address.value.trim()}));
+msg2.textContent='Address save ho gaya ✔';}
+firebase.auth().onAuthStateChanged(async u=>{
+authBox.style.display=u?'none':'block';userBox.style.display=u?'block':'none';if(!u)return;uid=u.uid;
+hello.textContent='Assalam-o-Alaikum, '+(u.email);
+const d=await db.collection('users').doc(uid).get();
+if(d.exists()){const p=d.data();phone.value=p.phone||'';city.value=p.city||'';address.value=p.address||'';
+if(p.name)hello.textContent='Assalam-o-Alaikum, '+p.name;
+localStorage.setItem('abee_profile',JSON.stringify({name:p.name||'',phone:p.phone||'',city:p.city||'',address:p.address||''}));}
+const snap=await db.collection('orders').where('uid','==',uid).orderBy('createdAt','desc').limit(20).get().catch(()=>null);
+orders.innerHTML=snap&&!snap.empty?snap.docs.map(doc=>{const o=doc.data();
+return '<div class="order"><b>'+o.orderId+'</b> — Rs '+o.total+'<br>'+o.items+'<br><span class="small">'+new Date(o.createdAt).toLocaleDateString()+' • '+o.status+'</span></div>';}).join('')
+:'<p class="small">Abhi koi order nahi. Shop se order karein, yahan nazar aayega.</p>';});
+</script></body></html>
