@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abeenatural.store/sitemap.xml
