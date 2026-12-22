@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="6Ilrr4tZhZcZz42pwQhUhJ0LUWMIlstK7oyyOSzvf0c" />
-  <title>Herbal Capsules & Honey in Pakistan | A & Bee Naturals</title>
+<title>Herbal Capsules & Honey in Pakistan | A & Bee Naturals</title>
 <meta name="description" content="A & Bee Naturals herbal capsules and honey straws. Free nationwide delivery and Cash on Delivery in Pakistan. Order on WhatsApp 0321 6051056.">
 <meta name="theme-color" content="#173f35"><link rel="canonical" href="https://abeenatural.store/">
 <meta property="og:title" content="A & Bee Naturals | Herbal Capsules & Honey">
@@ -55,7 +55,7 @@ textarea{min-height:75px}.backlabel{max-height:560px;max-width:100%;border-radiu
 .grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:12px}.wrap{padding:42px 16px}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}}
 </style></head><body>
-<div class="top">Free nationwide delivery in Pakistan · Cash on Delivery · WhatsApp 0321 6051056</div>
+<div class="top">🎉 LAUNCHING DISCOUNT — FLAT 50% OFF · Use voucher code <b>WELCOME</b> at checkout · Free nationwide delivery · Cash on Delivery</div>
 <header><nav>
 <a class="logo" href="#home"><img src="images/logo.webp" alt="A & Bee Naturals"></a>
 <div class="links"><a href="#products">Shop</a><a href="#quality">Our standard</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
@@ -113,7 +113,7 @@ textarea{min-height:75px}.backlabel{max-height:560px;max-width:100%;border-radiu
 <a class="btn float" href="https://wa.me/923216051056" aria-label="Chat on WhatsApp">WhatsApp</a>
 <dialog id="detail"><button class="close" data-close="detail" aria-label="Close">×</button><div id="detailBody"></div></dialog>
 <dialog id="cart"><button class="close" data-close="cart" aria-label="Close">×</button><h2>Your cart</h2>
-<div id="items"></div><p id="total"></p>
+<div id="items"></div><div style="display:flex;gap:8px;margin:10px 0"><input id="voucher" placeholder="Voucher code (try WELCOME)" style="flex:1;text-transform:uppercase"><button type="button" id="applyVoucher">Apply</button></div><p id="voucherMsg" role="status"></p><p id="total"></p>
 <form id="checkout"><h3>Delivery details</h3>
 <label>Full name<input name="name" id="custName" autocomplete="name" required maxlength="100"></label>
 <label>Mobile number<input name="phone" id="custPhone" type="tel" autocomplete="tel" required pattern="[+0-9 ()-]{10,18}" placeholder="03xx xxxxxxx"></label>
@@ -146,13 +146,16 @@ function render(){$('catalog').innerHTML=products.filter(p=>filter==='all'||p.ty
 <button class="outline" data-detail="${p.id}">View Full Label Details</button>
 <button class="outline" data-wa="${p.id}">Order on WhatsApp</button></article>`).join('');}
 function cartList(){return products.filter(p=>basket[p.id]);}
-function totalAmt(){return cartList().reduce((a,p)=>a+p.price*basket[p.id],0);}
+let voucherApplied=false;
+function subtotalAmt(){return cartList().reduce((a,p)=>a+p.price*basket[p.id],0);}
+function discountAmt(){return voucherApplied?Math.round(subtotalAmt()*0.5):0;}
+function totalAmt(){return subtotalAmt()-discountAmt();}
 function update(){try{localStorage.setItem('abee_cart2',JSON.stringify(basket));}catch(e){}
 $('count').textContent=Object.values(basket).reduce((a,b)=>a+b,0);
 const sel=cartList();
 $('items').innerHTML=sel.map(p=>`<div class="row"><div><b>${p.name}</b><br>${money(p.price)}</div>
 <div><button data-minus="${p.id}" aria-label="Decrease ${p.name}">−</button> ${basket[p.id]} <button data-add="${p.id}" aria-label="Increase ${p.name}">+</button></div></div>`).join('')||'<p>Your cart is empty.</p>';
-$('total').innerHTML=sel.length?`<b>Total: ${money(totalAmt())}</b> · Delivery: FREE`:'';
+$('total').innerHTML=sel.length?(voucherApplied?`Subtotal: ${money(subtotalAmt())}<br><b style="color:#1a7a2e">Launching Discount 50% OFF (WELCOME): −${money(discountAmt())}</b><br><b>Total Payable: ${money(totalAmt())}</b> · Delivery: FREE`:`<b>Total: ${money(totalAmt())}</b> · Delivery: FREE`):'';
 $('checkout').hidden=!sel.length;}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.filter){filter=d.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}
@@ -174,12 +177,13 @@ $('cartButton').onclick=()=>$('cart').showModal();
 try{const prof=JSON.parse(localStorage.getItem('abee_profile')||'null');
 if(prof){const set=(id,v)=>{const el=$(id);if(el&&v&&!el.value)el.value=v;};
 set('custName',prof.name);set('custPhone',prof.phone);set('custCity',prof.city);set('custAddress',prof.address);}}catch(e){}
+$('applyVoucher').onclick=()=>{const code=$('voucher').value.trim().toUpperCase();if(code==='WELCOME'){voucherApplied=true;$('voucherMsg').innerHTML='<b style="color:#1a7a2e">✅ WELCOME applied — Flat 50% OFF!</b>';}else{voucherApplied=false;$('voucherMsg').innerHTML='<b style="color:#b00">Invalid voucher code.</b>';}update();};
 $('checkout').addEventListener('submit',e=>{e.preventDefault();
 const f=new FormData(e.target),sel=cartList();if(!sel.length)return;
 const orderId='AB-'+Date.now().toString().slice(-6);
 const msg=[`Hello *A & Bee Naturals*! New COD Order #${orderId}`,'','*Order Items:*',
 ...sel.map(p=>`- ${p.name} (${p.size}) x ${basket[p.id]} = ${money(p.price*basket[p.id])}`),'',
-`*Total Payable:* ${money(totalAmt())} (Free Delivery)`,`*Payment:* ${f.get('payment')}`,'',
+voucherApplied?`*Subtotal:* ${money(subtotalAmt())}\n*Launching Discount 50% OFF (Voucher: WELCOME):* -${money(discountAmt())}\n*Total Payable:* ${money(totalAmt())} (Free Delivery)`:`*Total Payable:* ${money(totalAmt())} (Free Delivery)`,`*Payment:* ${f.get('payment')}`,'',
 '*Customer Details:*','Name: '+f.get('name'),'Phone: '+f.get('phone'),'City: '+f.get('city'),'Address: '+f.get('address')].join('\n');
 saveOrder(orderId,sel,f);
 window.open('https://wa.me/923216051056?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
