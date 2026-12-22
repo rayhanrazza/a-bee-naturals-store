@@ -178,7 +178,7 @@ $('cartButton').onclick=()=>$('cart').showModal();
 try{const prof=JSON.parse(localStorage.getItem('abee_profile')||'null');
 if(prof){const set=(id,v)=>{const el=$(id);if(el&&v&&!el.value)el.value=v;};
 set('custName',prof.name);set('custPhone',prof.phone);set('custCity',prof.city);set('custAddress',prof.address);}}catch(e){}
-$('applyVoucher').onclick=()=>{const code=$('voucher').value.trim().toUpperCase();if(code==='WELCOME'){voucherApplied=true;$('voucherMsg').innerHTML='<b style="color:#1a7a2e">✅ WELCOME applied — Flat 50% OFF!</b>';}else{voucherApplied=false;$('voucherMsg').innerHTML='<b style="color:#b00">Invalid voucher code.</b>';}update();};
+$('applyVoucher').onclick=()=>{const code=$('voucher').value.trim().toUpperCase();if(code==='WELCOME'){voucherApplied=true;if(window.celebrate)celebrate();$('voucherMsg').innerHTML='<b style="color:#1a7a2e">✅ WELCOME applied — Flat 50% OFF!</b>';}else{voucherApplied=false;$('voucherMsg').innerHTML='<b style="color:#b00">Invalid voucher code.</b>';}update();};
 $('checkout').addEventListener('submit',e=>{e.preventDefault();
 const f=new FormData(e.target),sel=cartList();if(!sel.length)return;
 const orderId='AB-'+Date.now().toString().slice(-6);
@@ -201,5 +201,22 @@ firebase.firestore().collection('orders').add({uid:u.uid,orderId:orderId,
 items:sel.map(p=>p.name+' x '+basket[p.id]).join(', '),total:totalAmt(),
 name:f.get('name')||'',phone:f.get('phone')||'',city:f.get('city')||'',address:f.get('address')||'',
 status:'Sent on WhatsApp',createdAt:Date.now()});}catch(e){}}
+</script>
+
+<dialog id="goodNews" style="border:none;border-radius:20px;padding:0;max-width:min(92vw,440px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)">
+<div style="background:linear-gradient(135deg,#173f35,#2d6a4f);color:#fff;padding:34px 26px;border-radius:20px">
+<div style="font-size:46px">🎉🐝🎉</div>
+<h2 style="margin:8px 0;font-size:30px;color:#ffd75e">GOOD NEWS!</h2>
+<p style="font-size:19px;margin:6px 0"><b>Launching Discount</b></p>
+<p style="font-size:26px;margin:6px 0"><b>FLAT 50% OFF</b></p>
+<p style="margin:8px 0">+ FREE Delivery (Rs 250 OFF)</p>
+<p style="background:#fff;color:#173f35;border-radius:10px;padding:12px;font-size:20px">Voucher Code: <b style="letter-spacing:2px">WELCOME</b></p>
+<button id="shopNow" style="background:#ffd75e;color:#173f35;border:none;border-radius:10px;padding:13px 30px;font-size:17px;font-weight:bold;cursor:pointer">Shop Now →</button>
+<p style="font-size:12px;opacity:.85">Cash on Delivery all over Pakistan</p>
+</div></dialog>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:9999;display:none"></canvas>
+<script>
+function celebrate(){const c=document.getElementById('confetti');c.style.display='block';c.width=innerWidth;c.height=innerHeight;const x=c.getContext('2d');const cols=['#ffd75e','#2d6a4f','#ff6b9d','#4dabf7','#ff922b','#9775fa'];const ps=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,w:6+Math.random()*7,h:8+Math.random()*8,vy:2.5+Math.random()*3.5,vx:-2+Math.random()*4,r:Math.random()*Math.PI,vr:-.15+Math.random()*.3,col:cols[Math.floor(Math.random()*cols.length)]}));let t=0;(function anim(){x.clearRect(0,0,c.width,c.height);ps.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.col;x.fillRect(-q.w/2,-q.h/2,q.w,q.h);x.restore();});if(++t<220)requestAnimationFrame(anim);else c.style.display='none';})();}
+window.addEventListener('load',()=>{try{const d=document.getElementById('goodNews');d.showModal();celebrate();document.getElementById('shopNow').onclick=()=>{d.close();document.getElementById('products').scrollIntoView({behavior:'smooth'});};}catch(e){}});
 </script>
 </body></html>
