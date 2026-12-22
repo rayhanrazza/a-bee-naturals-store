@@ -55,7 +55,7 @@ textarea{min-height:75px}.backlabel{max-height:560px;max-width:100%;border-radiu
 .grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:12px}.wrap{padding:42px 16px}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}}
 </style></head><body>
-<div class="top">🎉 LAUNCHING DISCOUNT — FLAT 50% OFF · Use voucher code <b>WELCOME</b> at checkout · Free nationwide delivery · Cash on Delivery</div>
+<div class="top">🎉 LAUNCHING DISCOUNT — FLAT 50% OFF · Use voucher code <b>WELCOME</b> — 50% OFF + FREE delivery (Rs 250 off) · Cash on Delivery</div>
 <header><nav>
 <a class="logo" href="#home"><img src="images/logo.webp" alt="A & Bee Naturals"></a>
 <div class="links"><a href="#products">Shop</a><a href="#quality">Our standard</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
@@ -149,13 +149,14 @@ function cartList(){return products.filter(p=>basket[p.id]);}
 let voucherApplied=false;
 function subtotalAmt(){return cartList().reduce((a,p)=>a+p.price*basket[p.id],0);}
 function discountAmt(){return voucherApplied?Math.round(subtotalAmt()*0.5):0;}
-function totalAmt(){return subtotalAmt()-discountAmt();}
+function deliveryAmt(){return cartList().length?(voucherApplied?0:250):0;}
+function totalAmt(){return subtotalAmt()-discountAmt()+deliveryAmt();}
 function update(){try{localStorage.setItem('abee_cart2',JSON.stringify(basket));}catch(e){}
 $('count').textContent=Object.values(basket).reduce((a,b)=>a+b,0);
 const sel=cartList();
 $('items').innerHTML=sel.map(p=>`<div class="row"><div><b>${p.name}</b><br>${money(p.price)}</div>
 <div><button data-minus="${p.id}" aria-label="Decrease ${p.name}">−</button> ${basket[p.id]} <button data-add="${p.id}" aria-label="Increase ${p.name}">+</button></div></div>`).join('')||'<p>Your cart is empty.</p>';
-$('total').innerHTML=sel.length?(voucherApplied?`Subtotal: ${money(subtotalAmt())}<br><b style="color:#1a7a2e">Launching Discount 50% OFF (WELCOME): −${money(discountAmt())}</b><br><b>Total Payable: ${money(totalAmt())}</b> · Delivery: FREE`:`<b>Total: ${money(totalAmt())}</b> · Delivery: FREE`):'';
+$('total').innerHTML=sel.length?(voucherApplied?`Subtotal: ${money(subtotalAmt())}<br><b style="color:#1a7a2e">Launching Discount 50% OFF (WELCOME): −${money(discountAmt())}</b><br>Delivery: <s>${money(250)}</s> <b style="color:#1a7a2e">FREE (Rs 250 off)</b><br><b>Total Payable: ${money(totalAmt())}</b>`:`Subtotal: ${money(subtotalAmt())}<br>Delivery: ${money(250)}<br><b>Total Payable: ${money(totalAmt())}</b><br><small>Use code WELCOME for 50% OFF + FREE delivery</small>`):'';
 $('checkout').hidden=!sel.length;}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.filter){filter=d.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}
@@ -183,7 +184,7 @@ const f=new FormData(e.target),sel=cartList();if(!sel.length)return;
 const orderId='AB-'+Date.now().toString().slice(-6);
 const msg=[`Hello *A & Bee Naturals*! New COD Order #${orderId}`,'','*Order Items:*',
 ...sel.map(p=>`- ${p.name} (${p.size}) x ${basket[p.id]} = ${money(p.price*basket[p.id])}`),'',
-voucherApplied?`*Subtotal:* ${money(subtotalAmt())}\n*Launching Discount 50% OFF (Voucher: WELCOME):* -${money(discountAmt())}\n*Total Payable:* ${money(totalAmt())} (Free Delivery)`:`*Total Payable:* ${money(totalAmt())} (Free Delivery)`,`*Payment:* ${f.get('payment')}`,'',
+voucherApplied?`*Subtotal:* ${money(subtotalAmt())}\n*Launching Discount 50% OFF (Voucher: WELCOME):* -${money(discountAmt())}\n*Delivery:* FREE (Rs 250 off with WELCOME)\n*Total Payable:* ${money(totalAmt())}`:`*Subtotal:* ${money(subtotalAmt())}\n*Delivery:* ${money(250)}\n*Total Payable:* ${money(totalAmt())}`,`*Payment:* ${f.get('payment')}`,'',
 '*Customer Details:*','Name: '+f.get('name'),'Phone: '+f.get('phone'),'City: '+f.get('city'),'Address: '+f.get('address')].join('\n');
 saveOrder(orderId,sel,f);
 window.open('https://wa.me/923216051056?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
