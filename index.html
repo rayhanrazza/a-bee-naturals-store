@@ -205,12 +205,16 @@ status:'New online order',createdAt:Date.now()});}
 <dialog id="goodNews" style="border:none;border-radius:20px;padding:0;max-width:min(92vw,480px);background:transparent;box-shadow:0 20px 60px rgba(0,0,0,.35)">
 <div style="position:relative;line-height:0">
 <img src="images/good-news-popup.webp" alt="GOOD NEWS! Launching Discount FLAT 50% OFF + FREE Delivery. Voucher Code: BEELOVE50" style="width:100%;border-radius:20px;display:block">
-<button id="shopNow" aria-label="Shop Now" style="position:absolute;left:30%;right:30%;top:78.5%;height:8.5%;background:transparent;border:none;cursor:pointer"></button>
-<button id="closeNews" aria-label="Close" style="position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer;line-height:1">×</button>
+<button id="copyPromo" aria-label="Copy voucher code BEELOVE50" title="Tap to copy code" style="position:absolute;left:17%;right:17%;top:67.5%;height:9%;background:transparent;border:none;cursor:pointer"></button>
+<button id="shopNow" aria-label="Shop Now" style="position:absolute;left:22%;right:22%;top:79.5%;height:9%;background:transparent;border:none;cursor:pointer"></button>
+<button id="closeNews" aria-label="Close" style="position:absolute;top:2.5%;right:3%;width:11%;height:9%;background:transparent;border:none;cursor:pointer"></button>
+<div id="copyToast" style="display:none;position:absolute;left:50%;top:63%;transform:translateX(-50%);background:#173f35;color:#ffd75e;padding:10px 18px;border-radius:10px;font-size:16px;font-weight:bold;line-height:1.2;white-space:nowrap">✅ Code copied: BEELOVE50</div>
 </div></dialog>
 <canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:9999;display:none"></canvas>
 <script>
 function celebrate(){const c=document.getElementById('confetti');c.style.display='block';c.width=innerWidth;c.height=innerHeight;const x=c.getContext('2d');const cols=['#ffd75e','#2d6a4f','#ff6b9d','#4dabf7','#ff922b','#9775fa'];const ps=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,w:6+Math.random()*7,h:8+Math.random()*8,vy:2.5+Math.random()*3.5,vx:-2+Math.random()*4,r:Math.random()*Math.PI,vr:-.15+Math.random()*.3,col:cols[Math.floor(Math.random()*cols.length)]}));let t=0;(function anim(){x.clearRect(0,0,c.width,c.height);ps.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.col;x.fillRect(-q.w/2,-q.h/2,q.w,q.h);x.restore();});if(++t<220)requestAnimationFrame(anim);else c.style.display='none';})();}
-window.addEventListener('load',()=>{try{const d=document.getElementById('goodNews');d.showModal();celebrate();document.getElementById('shopNow').onclick=()=>{d.close();document.getElementById('products').scrollIntoView({behavior:'smooth'});};document.getElementById('closeNews').onclick=()=>d.close();}catch(e){}});
+window.addEventListener('load',()=>{try{const d=document.getElementById('goodNews');d.showModal();celebrate();document.getElementById('shopNow').onclick=()=>{d.close();document.getElementById('products').scrollIntoView({behavior:'smooth'});};document.getElementById('closeNews').onclick=()=>d.close();
+document.getElementById('copyPromo').onclick=async()=>{try{await navigator.clipboard.writeText('BEELOVE50');}catch(e){const t=document.createElement('textarea');t.value='BEELOVE50';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+const toast=document.getElementById('copyToast');toast.style.display='block';setTimeout(()=>toast.style.display='none',2000);};}catch(e){}});
 </script>
 </body></html>
