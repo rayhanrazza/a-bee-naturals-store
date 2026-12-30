@@ -18,11 +18,11 @@ h1{font-size:26px;margin:8px 0} .sub{color:#8A5A12;font-weight:700}
 <div class="stamps" id="stamps"></div>
 <p class="small" id="msg">Loading stamps...</p>
 <a class="btn gold" id="signInBtn" href="account.html" style="display:none">👤 Sign In / Register</a>
-<a class="btn wa" id="claimBtn" href="tel:+923456051056" style="display:none">5 stamps complete — call to claim your gift</a>
+<a class="btn wa" id="claimBtn" href="https://wa.me/923396051056?text=Hello%20A%20%26%20Bee%20Naturals%2C%20I%20want%20to%20claim%20my%20stamp%20gift" style="display:none">5 stamps complete — WhatsApp to claim your gift</a>
 <a class="btn" href="https://www.facebook.com/ABNaturals">⭐ Leave a Facebook Review</a>
 <a class="btn" href="https://abeenatural.store">🛒 Back to Shop</a>
-<a class="btn wa" href="tel:+923456051056">📞 Call: 0345 6051056</a>
-<p class="small">Stamps are added automatically from your account orders — 1 stamp per order. Call 0345 6051056 to claim your gift.<br>A &amp; Bee Naturals — abeenatural.store</p>
+<a class="btn wa" href="https://wa.me/923396051056?text=Hello%20A%20%26%20Bee%20Naturals%2C%20I%20want%20to%20claim%20my%20stamp%20gift">💬 WhatsApp: 0339 6051056</a>
+<p class="small">Stamps are added automatically from your account orders — 1 stamp per order. WhatsApp 0339 6051056 to claim your gift.<br>A &amp; Bee Naturals — abeenatural.store</p>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -39,7 +39,7 @@ document.getElementById('signInBtn').style.display='block';return;}
 try{
 const snap=await firebase.firestore().collection('orders').where('uid','==',u.uid).get();
 const n=Math.min(5,snap.size);draw(n);
-msg.textContent=n>=5?'Congratulations! 5 stamps complete — call 0345 6051056 to claim.':n+' / 5 stamps — next order, next stamp!';
+msg.textContent=n>=5?'Congratulations! 5 stamps complete — WhatsApp 0339 6051056 to claim.':n+' / 5 stamps — next order, next stamp!';
 if(n>=5)document.getElementById('claimBtn').style.display='block';
 }catch(e){msg.textContent='Stamps load nahi ho sake — page refresh karke dobara dekhein.';}
 });

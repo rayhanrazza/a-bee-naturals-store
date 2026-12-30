@@ -68,9 +68,9 @@ textarea{min-height:75px}.backlabel{max-height:560px;max-width:100%;border-radiu
 <h1>Nature's goodness.<br>Everyday wellness.</h1>
 <p class="muted">Discover our collection of 100% natural herbal capsules and pure honey straws, made for your everyday routine.</p>
 <a class="btn" href="#products">Explore the collection →</a>
-<a class="btn outline" href="#products">Order online</a></div>
+<a class="btn outline" href="https://wa.me/923396051056?text=Hello%20A%20%26%20Bee%20Naturals%2C%20I%20want%20to%20order" target="_blank" rel="noopener">WhatsApp us</a></div>
 <div class="heroart"><img src="images/hero-lineup.webp" alt="A & Bee Naturals complete range"></div></div></section>
-<div class="trust"><div class="wrap"><span>✓ Nationwide delivery</span><span>✓ Cash on Delivery</span><span>✓ Halal</span><span>✓ Online ordering</span></div></div>
+<div class="trust"><div class="wrap"><span>✓ Nationwide delivery</span><span>✓ Cash on Delivery</span><span>✓ Halal</span><span>✓ WhatsApp support</span></div></div>
 <section class="wrap" id="products"><div class="eyebrow">The signature collection</div>
 <h2>Shop our essentials</h2>
 <p class="muted">Every pouch carries 100 vegetarian capsules. Delivery Rs 250 — FREE with voucher code BEELOVE50.</p>
@@ -97,8 +97,8 @@ textarea{min-height:75px}.backlabel{max-height:560px;max-width:100%;border-radiu
 </section>
 <section class="panel" id="contact"><div class="wrap split">
 <div><h2>We are here to help.</h2><p>Questions about products, delivery or your order?</p>
-<a class="btn" href="#products">Order online</a>
-<p><a href="tel:+923456051056">0345 6051056</a> · <a href="https://fb.com/ABNaturals">fb.com/ABNaturals</a></p></div>
+<a class="btn" href="https://wa.me/923396051056?text=Hello%20A%20%26%20Bee%20Naturals" target="_blank" rel="noopener">Chat on WhatsApp</a>
+<p><a href="tel:+923396051056">0339 6051056</a> · <a href="https://fb.com/ABNaturals">fb.com/ABNaturals</a></p></div>
 <div><h3>Privacy &amp; returns</h3>
 <p>Your name, phone and address are used only for order delivery. We never sell your information. Orders are placed online on this website.</p>
 <p>Approved advance-payment refunds are processed within 3–5 working days to the same account.</p></div>
@@ -110,6 +110,7 @@ textarea{min-height:75px}.backlabel{max-height:560px;max-width:100%;border-radiu
 <p>Dietary supplements are not medicines and are not intended to diagnose, treat, cure or prevent disease.</p>
 <small>© 2026 A &amp; Bee Naturals</small></div></footer>
 <a class="btn float2" href="account.html">👤 My Account</a>
+<a class="btn float" href="https://wa.me/923396051056?text=Hello%20A%20%26%20Bee%20Naturals%2C%20I%20want%20to%20order" target="_blank" rel="noopener">💬 WhatsApp</a>
 <dialog id="detail"><button class="close" data-close="detail" aria-label="Close">×</button><div id="detailBody"></div></dialog>
 <dialog id="cart"><button class="close" data-close="cart" aria-label="Close">×</button><h2>Your cart</h2>
 <div id="items"></div><div style="display:flex;gap:8px;margin:10px 0"><input id="voucher" placeholder="Voucher code (try BEELOVE50)" style="flex:1;text-transform:uppercase"><button type="button" id="applyVoucher">Apply</button></div><p id="voucherMsg" role="status"></p><p id="total"></p>
@@ -184,7 +185,7 @@ $('status').textContent='Placing your order…';$('placeOrder').disabled=true;
 try{await saveOrder(orderId,sel,f);
 basket={};voucherApplied=false;$('voucher').value='';$('voucherMsg').textContent='';update();
 $('status').innerHTML='<b style="color:#1a7a2e">✅ Order placed! Your order number is '+orderId+'. We will call you to confirm before dispatch.</b>';
-}catch(err){$('status').innerHTML='<b style="color:#b00">Order could not be placed. Please sign in from My Account and try again, or call 0345 6051056.</b>';}
+}catch(err){$('status').innerHTML='<b style="color:#b00">Order could not be placed. Please sign in from My Account and try again, or WhatsApp 0339 6051056.</b>';}
 $('placeOrder').disabled=false;});
 render();update();
 </script>
